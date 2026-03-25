@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Mini Game</title>
+
+<style>
+body {
+  margin: 0;
+  background: #ffd6e7;
+  text-align: center;
+  font-family: Arial;
+}
+
+#gameArea {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
+/* персонаж */
+#player {
+  width: 150px;
+  position: absolute;
+  bottom: 50px;
+  left: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* прыжок */
+.jump {
+  animation: jump 0.5s;
+}
+
+@keyframes jump {
+  0% { bottom: 50px; }
+  50% { bottom: 150px; }
+  100% { bottom: 50px; }
+}
+
+/* бревна */
+.log {
+  width: 80px;
+  height: 20px;
+  background: brown;
+  position: absolute;
+  bottom: 0;
+}
+
+/* текст */
+#dialog {
+  display: none;
+  font-size: 24px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>❤️ Мини игра</h1>
+
+<div id="gameArea">
+  <img src="girl.png" id="player">
+</div>
+
+<div id="dialog">
+  <p>Привет 👋</p>
+  <button onclick="startGame()">Дальше</button>
+</div>
+
+<script>
+let started = false;
+let position = 50;
+
+/* клик по персонажу */
+document.getElementById("player").onclick = function() {
+
+  if (!started) {
+    // первая сцена
+    document.getElementById("player").style.transform = "rotate(-10deg)";
+    document.getElementById("dialog").style.display = "block";
+  } else {
+    // игра
+    jump();
+  }
+};
+
+function startGame() {
+  started = true;
+  document.getElementById("dialog").style.display = "none";
+  createLogs();
+}
+
+function jump() {
+  let player = document.getElementById("player");
+
+  player.classList.add("jump");
+
+  setTimeout(() => {
+    player.classList.remove("jump");
+    position += 100;
+    player.style.left = position + "px";
+  }, 500);
+}
+
+function createLogs() {
+  let game = document.getElementById("gameArea");
+
+  for (let i = 0; i < 5; i++) {
+    let log = document.createElement("div");
+    log.classList.add("log");
+    log.style.left = (150 + i * 120) + "px";
+    game.appendChild(log);
+  }
+}
+</script>
+
+</body>
+</html>
